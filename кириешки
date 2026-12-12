@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Code Academy — Python с нуля</title>
+    <style>
+        :root {
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --subtext: #64748b;
+            --accent: #6366f1;
+            --accent-soft: rgba(99, 102, 241, 0.12);
+            --border: #e2e8f0;
+            --code-bg: #1e293b;
+            --code-text: #e2e8f0;
+            --green: #10b981;
+            --green-bg: rgba(16, 185, 129, 0.15);
+            --red: #ef4444;
+            --red-bg: rgba(239, 68, 68, 0.15);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0b0e14;
+            --card: #151922;
+            --text: #f8fafc;
+            --subtext: #94a3b8;
+            --accent: #818cf8;
+            --accent-soft: rgba(129, 140, 248, 0.15);
+            --border: #232936;
+            --code-bg: #0f131a;
+            --code-text: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 14px;
+            min-height: 100vh;
+        }
+        .container { max-width: 480px; margin: 0 auto; padding-bottom: 40px; }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .brand h1 { font-size: 19px; font-weight: 800; }
+        .brand span { font-size: 12px; color: var(--subtext); }
+        .theme-btn {
+            background: var(--card); border: 1px solid var(--border); color: var(--text);
+            width: 38px; height: 38px; border-radius: 12px; font-size: 17px; cursor: pointer;
+        }
+
+        .xp-card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+            padding: 14px 16px; margin-bottom: 14px;
+        }
+        .xp-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+        .xp-level { color: var(--accent); }
+        .xp-bar-bg { width: 100%; height: 8px; background: var(--border); border-radius: 6px; overflow: hidden; }
+        .xp-bar-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+
+        .tabs {
+            display: grid; grid-template-columns: 1fr 1fr; background: var(--card);
+            padding: 4px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 16px;
+        }
+        .tab-btn {
+            border: none; background: transparent; color: var(--subtext);
+            padding: 10px; font-size: 14px; font-weight: 700; border-radius: 10px; cursor: pointer;
+        }
+        .tab-btn.active { background: var(--accent); color: #fff; }
+
+        .lesson-card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+            padding: 16px; margin-bottom: 12px; cursor: pointer;
+        }
+        .lesson-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .lesson-tag {
+            font-size: 11px; font-weight: 700; color: var(--accent);
+            background: var(--accent-soft); padding: 4px 8px; border-radius: 7px;
+        }
+        .lesson-status { font-size: 12px; font-weight: 700; color: var(--green); }
+        .lesson-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+        .lesson-desc { font-size: 13px; color: var(--subtext); }
+
+        .reader-screen { display: none; }
+        .back-btn {
+            background: var(--card); border: 1px solid var(--border); color: var(--text);
+            padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 600;
+            cursor: pointer; margin-bottom: 14px; display: inline-block;
+        }
+        .reader-box {
+            background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+            padding: 18px; margin-bottom: 14px;
+        }
+        .reader-box h2 { font-size: 20px; margin-bottom: 12px; }
+        .reader-box p { font-size: 14px; line-height: 1.55; margin-bottom: 12px; color: var(--text); }
+        .code-block {
+            background: var(--code-bg); color: var(--code-text); padding: 14px;
+            border-radius: 12px; font-family: 'Courier New', monospace; font-size: 13px;
+            line-height: 1.5; overflow-x: auto; margin-bottom: 14px; white-space: pre;
+        }
+        .note-box {
+            background: var(--accent-soft); border-left: 3px solid var(--accent);
+            padding: 12px; border-radius: 8px; font-size: 13px; line-height: 1.45;
+        }
+        .complete-btn {
+            width: 100%; background: var(--green); color: #fff; border: none;
+            padding: 15px; border-radius: 16px; font-size: 15px; font-weight: 700; cursor: pointer;
+        }
+
+        .games-screen { display: none; }
+        .game-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+        .g-sel-btn {
+            background: var(--card); border: 1.5px solid var(--border); color: var(--text);
+            padding: 12px 8px; border-radius: 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+        }
+        .g-sel-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+
+        .game-card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px;
+        }
+        .game-q { font-size: 15px; font-weight: 700; margin-bottom: 12px; line-height: 1.4; white-space: pre-line; }
+        .bug-line {
+            display: block; width: 100%; text-align: left; background: var(--code-bg);
+            color: var(--code-text); border: 1px solid #334155; padding: 10px 12px;
+            margin-bottom: 6px; border-radius: 10px; font-family: monospace; font-size: 13px; cursor: pointer;
+        }
+        .bug-line.correct { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+        .bug-line.wrong { background: var(--red-bg); border-color: var(--red); color: var(--red); }
+
+        .opt-btn {
+            display: block; width: 100%; text-align: left; background: var(--bg);
+            color: var(--text); border: 1px solid var(--border); padding: 12px 14px;
+            margin-bottom: 8px; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer;
+        }
+        .opt-btn.correct { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+        .opt-btn.wrong { background: var(--red-bg); border-color: var(--red); color: var(--red); }
+
+        .feedback-box {
+            margin-top: 12px; padding: 12px; border-radius: 12px; font-size: 13px;
+            line-height: 1.4; display: none; background: var(--accent-soft);
+        }
+        .next-q-btn {
+            margin-top: 12px; width: 100%; background: var(--accent); color: #fff;
+            border: none; padding: 13px; border-radius: 14px; font-size: 14px; font-weight: 700;
+            cursor: pointer; display: none;
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+<div class="container">
+    <div class="header">
+        <div class="brand">
+            <h1>🎓 Code Academy</h1>
+            <span>Модуль 1: Основы Python</span>
+        </div>
+        <button type="button" class="theme-btn" id="themeBtn">☀️</button>
+    </div>
+
+    <div class="xp-card">
+        <div class="xp-top">
+            <span class="xp-level" id="levelLabel">Уровень 1 • Абитуриент</span>
+            <span id="xpLabel">0 / 100 XP</span>
+        </div>
+        <div class="xp-bar-bg">
+            <div class="xp-bar-fill" id="xpFill"></div>
+        </div>
+    </div>
+
+    <div class="tabs" id="mainTabs">
+        <button type="button" class="tab-btn active" id="tabLessons">📚 Лекции</button>
+        <button type="button" class="tab-btn" id="tabGames">🎮 Игры-тренажеры</button>
+    </div>
+
+    <div id="lessonsList"></div>
+
+    <div class="reader-screen" id="readerScreen">
+        <button type="button" class="back-btn" id="backToLessons">← К списку лекций</button>
+        <div class="reader-box" id="readerContent"></div>
+        <button type="button" class="complete-btn" id="completeLessonBtn">✅ Я понял тему (+25 XP)</button>
+    </div>
+
+    <div class="games-screen" id="gamesScreen">
+        <div class="game-selector">
+            <button type="button" class="g-sel-btn active" id="selBugGame">🐛 Охота на баги</button>
+            <button type="button" class="g-sel-btn" id="selQuizGame">🧠 Угадай вывод</button>
+        </div>
+
+        <div class="game-card" id="gameContainer"></div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    var lessons = [
+        {
+            id: 0,
+            tag: "Лекция 1 • База",
+            title: "Переменные и типы данных",
+            desc: "Как компьютер хранит числа, текст и логические значения",
+            content: '<h2>Переменные и типы данных</h2>' +
+                '<p>Представьте, что <b>переменная</b> — это подписанная коробка в памяти компьютера, куда мы кладем данные.</p>' +
+                '<div class="code-block">name = "Алексей"   # str (строка / текст)
+age = 19           # int (целое число)
+gpa = 4.8          # float (дробное число)
+is_student = True  # bool (истина или ложь)</div>' +
+                '<p>В языке Python не нужно заранее объявлять тип коробки — программа сама понимает, что внутри, по кавычкам или точке.</p>' +
+                '<div class="note-box">💡 <b>Важно для вуза:</b> Текст всегда пишется в кавычках ("Привет"), а числа — без них. Если сложить "2" + "2", получится строка "22", а не число 4!</div>'
+        },
+        {
+            id: 1,
+            tag: "Лекция 2 • Логика",
+            title: "Условные операторы (if / elif / else)",
+            desc: "Как научить программу принимать решения",
+            content: '<h2>Ветвление и условия</h2>' +
+                '<p>Программы принимают решения с помощью конструкции <b>if</b> (если), <b>elif</b> (иначе если) и <b>else</b> (во всех остальных случаях).</p>' +
+                '<div class="code-block">score = 85
+
+if score >= 90:
+    print("Оценка: Отлично")
+elif score >= 75:
+    print("Оценка: Хорошо")
+else:
+    print("Нужно подтянуть")</div>' +
+                '<div class="note-box">💡 <b>Главное правило Python:</b> Блоки кода внутри if выделяются отступом в <b>4 пробела</b>, а после условия обязательно ставится двоеточие <b>:</b>.</div>'
+        },
+        {
+            id: 2,
+            tag: "Лекция 3 • Автоматизация",
+            title: "Циклы for и while",
+            desc: "Повторение действий тысячи раз за долю секунды",
+            content: '<h2>Циклы в программировании</h2>' +
+                '<p>Вместо того чтобы писать <b>print()</b> 100 раз подряд, программисты используют циклы.</p>' +
+                '<div class="code-block"># Цикл for (когда знаем число повторов)
+for i in range(1, 6):
+    print("Шаг номер:", i)
+
+# Цикл while (пока условие истинно)
+energy = 3
+while energy > 0:
+    print("Работаем...")
+    energy = energy - 1</div>' +
+                '<div class="note-box">💡 <b>Запомните:</b> Функция range(1, 6) перебирает числа от 1 до 5 (правая граница <b>6 не включается</b>).</div>'
+        },
+        {
+            id: 3,
+            tag: "Лекция 4 • Структуры",
+            title: "Списки (Массивы) и работа с ними",
+            desc: "Хранение набора данных в одной переменной",
+            content: '<h2>Списки (list)</h2>' +
+                '<p>Когда данных много (например, оценки всей группы), их объединяют в <b>список</b> в квадратных скобках.</p>' +
+                '<div class="code-block">grades = [5, 4, 5, 3, 5]
+
+print(grades[0])      # Выведет 5 (первый элемент)
+grades.append(4)      # Добавит 4 в конец списка
+print(len(grades))    # Выведет длину списка (6)</div>' +
+                '<div class="note-box">💡 <b>Вузовская база:</b> Нумерация элементов в программировании всегда начинается с <b>нуля (0)</b>, а не с единицы!</div>'
+        }
+    ];
+
+    var bugTasks = [
+        {
+            q: "Найдите строку с синтаксической ошибкой:",
+            lines: [
+                "age = 20",
+                "if age >= 18",
+                "    print('Доступ разрешен')"
+            ],
+            ans: 1,
+            exp: "Во 2-й строке забыто двоеточие (:) в конце условия if age >= 18:"
+        },
+        {
+            q: "Где здесь спряталась ошибка типов данных?",
+            lines: [
+                "price = '500'",
+                "tax = 50",
+                "total = price + tax"
+            ],
+            ans: 2,
+            exp: "В 3-й строке нельзя сложить строку '500' и число 50. Нужно написать int(price) + tax."
+        },
+        {
+            q: "Какая строка вызовет ошибку выхода за границы списка?",
+            lines: [
+                "items = ['ПК', 'Монитор', 'Мышь']",
+                "print(items[0])",
+                "print(items[3])"
+            ],
+            ans: 2,
+            exp: "В списке 3 элемента с индексами 0, 1 и 2. Индекса 3 не существует (IndexError)."
+        },
+        {
+            q: "Найдите ошибку с отступом (IndentationError):",
+            lines: [
+                "for i in range(5):",
+                "print(i)",
+                "print('Готово')"
+            ],
+            ans: 1,
+            exp: "Внутри цикла for строка print(i) должна иметь отступ в 4 пробела."
+        }
+    ];
+
+    var quizTasks = [
+        {
+            q: "Что выведет этот код на экран?
+
+x = 10
+y = 3
+print(x // y)",
+            options: ["3.33", "3", "1", "Ошибка"],
+            ans: 1,
+            exp: "Оператор // в Python означает целочисленное деление (дробная часть отбрасывается)."
+        },
+        {
+            q: "Сколько раз выполнится цикл?
+
+for i in range(2, 5):
+    print(i)",
+            options: ["2 раза", "3 раза", "4 раза", "5 раз"],
+            ans: 1,
+            exp: "range(2, 5) создаст числа 2, 3 и 4 — итого ровно 3 повторения."
+        },
+        {
+            q: "Что окажется в переменной res?
+
+a = '10'
+b = '5'
+res = a + b",
+            options: ["15", "'105'", "50", "Ошибка"],
+            ans: 1,
+            exp: "Так как оба значения в кавычках, это строки. При сложении они склеиваются в '105'."
+        },
+        {
+            q: "Какое число выведет программа?
+
+nums = [10, 20, 30, 40]
+print(nums[1] + nums[2])",
+            options: ["30", "50", "70", "Ошибка"],
+            ans: 1,
+            exp: "nums[1] — это 20, а nums[2] — это 30. Их сумма равна 50."
+        }
+    ];
+
+    var xp = 0;
+    var completedLessons = {};
+    var currentLessonId = 0;
+    var currentGameMode = 'bug';
+    var bugIdx = 0;
+    var quizIdx = 0;
+    var answered = false;
+
+    function addXP(points) {
+        xp += points;
+        var level = Math.floor(xp / 100) + 1;
+        var ranks = ["Абитуриент", "Первокурсник", "Студент-практик", "Алгоритмист", "Бакалавр кода"];
+        var rankName = ranks[Math.min(level - 1, ranks.length - 1)];
+        document.getElementById('levelLabel').textContent = "Уровень " + level + " • " + rankName;
+        document.getElementById('xpLabel').textContent = (xp % 100) + " / 100 XP (Всего: " + xp + ")";
+        document.getElementById('xpFill').style.width = (xp % 100) + "%";
+    }
+
+    function renderLessonsList() {
+        var container = document.getElementById('lessonsList');
+        container.innerHTML = '';
+        for (var i = 0; i < lessons.length; i++) {
+            (function(lesson) {
+                var card = document.createElement('div');
+                card.className = 'lesson-card';
+                var statusText = completedLessons[lesson.id] ? '✅ Изучено' : 'Открыть →';
+                card.innerHTML = '<div class="lesson-top"><span class="lesson-tag">' + lesson.tag + '</span><span class="lesson-status">' + statusText + '</span></div>' +
+                                 '<div class="lesson-title">' + lesson.title + '</div>' +
+                                 '<div class="lesson-desc">' + lesson.desc + '</div>';
+                card.addEventListener('click', function() {
+                    openLesson(lesson.id);
+                });
+                container.appendChild(card);
+            })(lessons[i]);
+        }
+    }
+
+    function openLesson(id) {
+        currentLessonId = id;
+        document.getElementById('lessonsList').style.display = 'none';
+        document.getElementById('mainTabs').style.display = 'none';
+        document.getElementById('readerScreen').style.display = 'block';
+        document.getElementById('readerContent').innerHTML = lessons[id].content;
+
+        var btn = document.getElementById('completeLessonBtn');
+        if (completedLessons[id]) {
+            btn.textContent = "✅ Тема уже изучена";
+            btn.style.opacity = "0.7";
+        } else {
+            btn.textContent = "✅ Я понял тему (+25 XP)";
+            btn.style.opacity = "1";
+        }
+    }
+
+    function renderBugGame() {
+        answered = false;
+        var task = bugTasks[bugIdx % bugTasks.length];
+        var box = document.getElementById('gameContainer');
+        box.innerHTML = '<div class="game-q">' + task.q + '</div>';
+
+        for (var i = 0; i < task.lines.length; i++) {
+            (function(idx, lineText) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'bug-line';
+                btn.textContent = (idx + 1) + ' | ' + lineText;
+                btn.addEventListener('click', function() {
+                    if (answered) return;
+                    answered = true;
+                    var allLines = box.querySelectorAll('.bug-line');
+                    if (idx === task.ans) {
+                        btn.classList.add('correct');
+                        addXP(15);
+                        fb.innerHTML = "🎉 <b>Верно! (+15 XP)</b><br>" + task.exp;
+                    } else {
+                        btn.classList.add('wrong');
+                        allLines[task.ans].classList.add('correct');
+                        fb.innerHTML = "❌ <b>Не совсем.</b><br>" + task.exp;
+                    }
+                    fb.style.display = 'block';
+                    nextBtn.style.display = 'block';
+                });
+                box.appendChild(btn);
+            })(i, task.lines[i]);
+        }
+
+        var fb = document.createElement('div');
+        fb.className = 'feedback-box';
+        box.appendChild(fb);
+
+        var nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'next-q-btn';
+        nextBtn.textContent = "Следующий код →";
+        nextBtn.addEventListener('click', function() {
+            bugIdx++;
+            renderBugGame();
+        });
+        box.appendChild(nextBtn);
+    }
+
+    function renderQuizGame() {
+        answered = false;
+        var task = quizTasks[quizIdx % quizTasks.length];
+        var box = document.getElementById('gameContainer');
+        box.innerHTML = '<div class="game-q">' + task.q + '</div>';
+
+        for (var i = 0; i < task.options.length; i++) {
+            (function(idx, optText) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'opt-btn';
+                btn.textContent = optText;
+                btn.addEventListener('click', function() {
+                    if (answered) return;
+                    answered = true;
+                    var allOpts = box.querySelectorAll('.opt-btn');
+                    if (idx === task.ans) {
+                        btn.classList.add('correct');
+                        addXP(15);
+                        fb.innerHTML = "🎉 <b>Отлично! (+15 XP)</b><br>" + task.exp;
+                    } else {
+                        btn.classList.add('wrong');
+                        allOpts[task.ans].classList.add('correct');
+                        fb.innerHTML = "❌ <b>Ошибка.</b><br>" + task.exp;
+                    }
+                    fb.style.display = 'block';
+                    nextBtn.style.display = 'block';
+                });
+                box.appendChild(btn);
+            })(i, task.options[i]);
+        }
+
+        var fb = document.createElement('div');
+        fb.className = 'feedback-box';
+        box.appendChild(fb);
+
+        var nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'next-q-btn';
+        nextBtn.textContent = "Следующая задача →";
+        nextBtn.addEventListener('click', function() {
+            quizIdx++;
+            renderQuizGame();
+        });
+        box.appendChild(nextBtn);
+    }
+
+    document.getElementById('themeBtn').addEventListener('click', function() {
+        var isDark = document.body.getAttribute('data-theme') === 'dark';
+        document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        this.textContent = isDark ? '🌙' : '☀️';
+    });
+
+    document.getElementById('tabLessons').addEventListener('click', function() {
+        this.classList.add('active');
+        document.getElementById('tabGames').classList.remove('active');
+        document.getElementById('lessonsList').style.display = 'block';
+        document.getElementById('gamesScreen').style.display = 'none';
+    });
+
+    document.getElementById('tabGames').addEventListener('click', function() {
+        this.classList.add('active');
+        document.getElementById('tabLessons').classList.remove('active');
+        document.getElementById('lessonsList').style.display = 'none';
+        document.getElementById('gamesScreen').style.display = 'block';
+        if (currentGameMode === 'bug') renderBugGame();
+        else renderQuizGame();
+    });
+
+    document.getElementById('backToLessons').addEventListener('click', function() {
+        document.getElementById('readerScreen').style.display = 'none';
+        document.getElementById('mainTabs').style.display = 'grid';
+        document.getElementById('lessonsList').style.display = 'block';
+        renderLessonsList();
+    });
+
+    document.getElementById('completeLessonBtn').addEventListener('click', function() {
+        if (!completedLessons[currentLessonId]) {
+            completedLessons[currentLessonId] = true;
+            addXP(25);
+        }
+        document.getElementById('readerScreen').style.display = 'none';
+        document.getElementById('mainTabs').style.display = 'grid';
+        document.getElementById('lessonsList').style.display = 'block';
+        renderLessonsList();
+    });
+
+    document.getElementById('selBugGame').addEventListener('click', function() {
+        this.classList.add('active');
+        document.getElementById('selQuizGame').classList.remove('active');
+        currentGameMode = 'bug';
+        renderBugGame();
+    });
+
+    document.getElementById('selQuizGame').addEventListener('click', function() {
+        this.classList.add('active');
+        document.getElementById('selBugGame').classList.remove('active');
+        currentGameMode = 'quiz';
+        renderQuizGame();
+    });
+
+    renderLessonsList();
+});
+</script>
+</body>
+</html>
